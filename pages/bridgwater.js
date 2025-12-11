@@ -1,0 +1,120 @@
+import Image from "next/image";
+import { Geist, Geist_Mono } from "next/font/google";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export default function Home() {
+  return (
+    <body className="bg-gray-900">
+      <div className="flex items-center gap-8 sm:gap-12 text-white bg-neutral-800/60 font-semibold text-lg sm:text-2xl px-4 py-4 sm:py-6 justify-center">
+        {/* Logo */}
+        <img
+          className="w-20 sm:w-24"
+          src="https://tridentgym.uk/wp-content/uploads/2023/04/TRIDENT-PNG.png"
+          alt="Trident Gym Logo"
+        />
+
+        {/* Navigation buttons */}
+        <div className="flex items-center gap-4 sm:gap-8">
+          <a href="/gyms">
+            <button className="cursor-pointer hover:scale-105 transition transform px-2">Gyms</button>
+          </a>
+          <a href="/supplements">
+            <button className="cursor-pointer hover:scale-105 transition transform px-2">Supplements</button>
+          </a>
+          <a href="/clothing">
+            <button className="cursor-pointer hover:scale-105 transition transform px-2">Clothing</button>
+          </a>
+          <a href="/info">
+            <button className="cursor-pointer hover:scale-105 transition transform px-2">Info</button>
+          </a>
+        </div>
+      </div>
+
+
+      <div className="flex mt-8 sm:mt-12 flex-col md:flex-row gap-6 md:gap-8 p-4 md:p-8">
+        {/* Left side - Text */}
+        <div className="md:w-1/2 flex flex-col justify-center bg-white/20 p-6 rounded-lg">
+          <h1 className="text-white mb-4 md:mb-6 text-3xl md:text-6xl font-semibold">
+            Bridgewater Gym
+          </h1>
+          <p className="text-white text-base md:text-xl font-medium">
+            Our Bridgwater Gym is open 24/7, offering an extensive range of amazing equipment and facilities, including sauna, boxing ring, and supplement store. We aim to offer something for everyone from new gym goers to veteran gym enthusiasts in a large, clean, and safe environment.
+          </p>
+        </div>
+        
+        {/* Right side - Map */}
+        <div className="md:w-1/2 h-64 md:h-[400px] rounded-lg shadow-lg overflow-hidden mt-4 md:mt-0">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2503.3654808270953!2d-2.9977917222364994!3d51.138611071731766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4872093c48be730f%3A0x7eb222fc5e540f2!2sTrident%20Bridgwater%20Gym!5e0!3m2!1sen!2suk!4v1765467552918!5m2!1sen!2suk"
+            className="w-full h-full"
+            allowFullScreen
+            loading="lazy"
+            title="Bridgewater Gym Location"
+          >
+          </iframe>
+        </div>
+      </div>
+ 
+      <div className="flex mt-8 md:mt-12 flex-col md:flex-row gap-6 md:gap-8 p-4 md:p-8">
+        {/* Left side - Pricing */}
+        <div className="md:w-1/2 flex flex-col justify-center bg-white/20 p-6 rounded-lg">
+          <h1 className="text-white mb-6 text-3xl md:text-6xl font-semibold">
+            Costs - JOIN NOW
+          </h1>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+            {/* Single Membership */}
+            <div className="text-white text-base md:text-lg font-medium space-y-1">
+              <div className="font-bold text-lg md:text-xl mb-2">Single Membership</div>
+              <div>Single Monthly DD - £40</div>
+              <div>Off Peak DD - £35</div>
+              <div>Student DD - £35</div>
+              <div>12 Months Upfront - £400</div>
+            </div>
+            
+            {/* Couple Membership */}
+            <div className="text-white text-base md:text-lg font-medium space-y-1">
+              <div className="font-bold text-lg md:text-xl mb-2">Couple Membership</div>
+              <div>Couples Monthly DD - £70</div>
+              <div>12 Months Upfront - £700</div>
+            </div>
+            
+            {/* Pay As You Go */}
+            <div className="text-white text-base md:text-lg font-medium space-y-1">
+              <div className="font-bold text-lg md:text-xl mb-2">Pay As You Go</div>
+              <div>Day Pass - £7</div>
+              <div>Week Pass - £25</div>
+              <div>1 Month Single - £50</div>
+              <div>1 Month Couple - £80</div>
+            </div>
+          </div>
+          
+          <p className="text-white text-sm md:text-base mt-4 md:mt-6">* Off peak hours: (5am-3pm only)</p>
+
+          <a className="flex justify-center mt-4 md:mt-6" href="https://secure9.clubwise.com/tridentfitness/pos.asp">
+            <button className="text-black text-lg md:text-xl bg-white px-4 md:px-6 py-2 md:py-3 rounded-lg font-medium hover:bg-gray-100 transition">
+              Join Now!
+            </button>
+          </a>
+        </div>
+        
+        {/* Right side - Image */}
+        <div className="md:w-1/2 h-64 md:h-[400px] rounded-lg shadow-lg overflow-hidden mt-4 md:mt-0">
+          <img
+            src="https://tridentgym.uk/wp-content/uploads/2024/10/IMG_2112-scaled.jpg"
+            className="w-full h-full object-cover"
+            alt="Gym interior"
+          />
+        </div>
+      </div>
+    </body>
+  );
+}

@@ -44,7 +44,7 @@ export default function Home() {
         </h1>
         <p className="text-white px-1 py-2 rounded-lg text-5xl font-semibold">Award winning Gym</p>
       </div>
-     
+
     </body>
   );
 }
